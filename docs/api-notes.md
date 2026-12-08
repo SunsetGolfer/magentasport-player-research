@@ -190,3 +190,52 @@ render; it is only valid for those lane endpoints and is not needed for
   config keys used above (`playerLicenceKey`, `videoid`, `partnerid`, `configUrl`,
   `streamAccess`, `drmData`, `heartbeat`) match the official
   "VPL / avvpl" integration docs.
+
+## 7. Paywall test result (video `506189`, full replay)
+
+Tested with a live logged-in session and again without any cookies.
+
+**Step 1 — `streamAccess` still 401 without cookies.** With a valid session the
+browser gets `200`; anonymously it is `401`, so the entitlement check lives in
+that endpoint (and in `/service/drm/token/generate`), not in the CDN.
+
+**Step 2 — the CDN manifests are reachable anonymously**, which was the
+surprise. The replay and the highlight live under *different* path prefixes:
+
+| asset | path prefix | manifest | encrypted? |
+| --- | --- | --- | --- |
+| highlight `506188` | `…/261206_reg_prm/gr/…` | `gr/hls/index.m3u8`, `gr/mpd/index.mpd` | **no** — clear, 270p…1080p50, downloadable |
+| replay `506189` | `…/261206_reg_prm/rl/…` | `rl/hls/index.m3u8`, `rl/mpd/index.mpd` | **yes** |
+
+So there is no paywall *in front* of the replay manifest — the protection is the
+DRM inside it. Evidence:
+
+```
+# rl/hls/5.m3u8
+#EXT-X-KEY:METHOD=SAMPLE-AES,URI="skd://<asset-kid>",
+            KEYFORMAT="com.apple.streamingkeydelivery",KEYFORMATVERSIONS="1"
+
+# rl/mpd/index.mpd
+<ContentProtection schemeIdUri="urn:mpeg:dash:mp4protection:2011" value="cenc" cenc:default_KID="…"/>
+<ContentProtection schemeIdUri="urn:uuid:9a04f079-9840-4286-ab92-e65be0885f95" value="MSPR 2.0"/>   <!-- PlayReady -->
+<ContentProtection schemeIdUri="urn:uuid:edef8ba9-79d6-4ace-a3c8-27dcd51d21ed" …/>                    <!-- Widevine -->
+```
+
+`yt-dlp` refuses it:
+
+```
+ERROR: [generic] index: This video is DRM protected
+```
+
+**Conclusion.** For paywalled assets the flow is: session cookie →
+`streamAccess` (`200`) → `multiDrm.token` → Verimatrix licence
+(`multidrm.core.verimatrixcloud.net/{widevine,fairplay}`) → CENC/FairPlay keys.
+The manifest alone is not enough, and deliberately so. There is no
+"clear stream behind a paywall" here — the CDN just doesn't hide the encrypted
+manifest, only the keys.
+
+Accordingly, neither the plugin nor `magentasport.py` attempts key handling:
+they resolve and download **clear** assets (highlights, free clips, and previews)
+and fail loudly with a readable message otherwise. Verdict: **the replay
+`506189` is not downloadable with yt-dlp without DRM circumvention** — out of
+scope for this research and for the tool.
