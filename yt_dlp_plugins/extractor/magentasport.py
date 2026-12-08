@@ -155,6 +155,8 @@ class MagentaSportIE(InfoExtractor):
             )
 
         meta = config.get("metaInformation") or {}
+        iso_date = (config.get("date") or "")[:10]
+        upload_date = iso_date.replace("-", "") or None
         drm = (config.get("drmData") or {})
         if drm.get("enabled") and not formats:
             raise ExtractorError("DRM protected and no clear manifest", expected=True)
@@ -171,6 +173,12 @@ class MagentaSportIE(InfoExtractor):
             "event_id": int_or_none(event_id),
             "sport": meta.get("sports"),
             "league": meta.get("competition"),
+            "round": meta.get("round"),
             "media_type": meta.get("mediatyp"),
+            "home_team": meta.get("teamA"),
+            "away_team": meta.get("teamB"),
+            "upload_date": upload_date,
+            # ready-to-use date for -o templates: %(display_date)s
+            "display_date": iso_date or None,
             "http_headers": {"Referer": f"{self._BASE}/"},
         }

@@ -31,6 +31,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import os
 import re
@@ -44,6 +45,11 @@ UA = (
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 LABEL = "2780_hls"  # partner/customer id 2780 + protocol
+
+# 2026-12-06_3-Liga_Spieltag-16_Jahn-Regensburg_vs_Preussen-Muenster_Highlights.mp4
+FILENAME_TEMPLATE = (
+    "{date}_{league}_{round}_{home}_vs_{away}_{media_type}.{ext}"
+)
 
 
 # ---------------------------------------------------------------- HTTP helper
@@ -128,7 +134,14 @@ def resolve(client: Client, video_id: int, protocol: str = "hls") -> dict:
         "video_id": video_id,
         "title": cfg.get("title"),
         "is_live": cfg.get("isLive"),
+        "duration_seconds": cfg.get("duration"),
         "duration_title": cfg.get("metaInformation", {}).get("mediatyp"),
+        "media_type": cfg.get("metaInformation", {}).get("mediatyp"),
+        "league": cfg.get("metaInformation", {}).get("competition"),
+        "round": cfg.get("metaInformation", {}).get("round"),
+        "home_team": cfg.get("metaInformation", {}).get("teamA"),
+        "away_team": cfg.get("metaInformation", {}).get("teamB"),
+        "display_date": (cfg.get("date") or "")[:10],
         "stream_url": url,
         "streams": stream,
         "backup": backup,
@@ -138,6 +151,36 @@ def resolve(client: Client, video_id: int, protocol: str = "hls") -> dict:
         "ssai_hls": (data.get("streamSSAI") or {}).get("hls"),
         "ssai_dash": (data.get("streamSSAI") or {}).get("dash"),
     }
+
+
+def slug(text: str | None, fallback: str = "NA") -> str:
+    """Filename-safe fragment: umlauts transliterated, no spaces/dots/slashes."""
+    if not text:
+        return fallback
+    table = {"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ß": "ss"}
+    for src, dst in table.items():
+        text = text.replace(src, dst)
+    text = re.sub(r"[^\w\-]+", "-", text.strip())
+    return re.sub(r"-{2,}", "-", text).strip("-") or fallback
+
+
+def build_filename(info: dict, ext: str = "mp4") -> str:
+    """Human-readable name from the resolved metadata."""
+    league = slug((info.get("league") or "").replace(". ", "-").replace(".", "-"))
+    round_ = slug(info.get("round"), "NA")
+    home = slug(info.get("home_team"))
+    away = slug(info.get("away_team"))
+    kind = slug(info.get("media_type"), "video")
+    title = (info.get("title") or "").split(" - ")
+    if len(title) == 2 and home == "NA":
+        home, away = slug(title[0]), slug(title[1])
+    date = (info.get("display_date") or "").split("T")[0] or "undated"
+    if not date or date == "undated":
+        date = datetime.date.today().isoformat()
+    return FILENAME_TEMPLATE.format(
+        date=date, league=league, round=round_, home=home, away=away,
+        media_type=kind, ext=ext,
+    )
 
 
 # ------------------------------------------------------------------ commands
@@ -160,7 +203,7 @@ def cmd_download(args) -> None:
     url = info["stream_url"]
     if not url:
         raise SystemExit("no stream url resolved")
-    out = args.output or f"{video_id}.%(ext)s"
+    out = args.output or build_filename({**info, "video_id": video_id}, "%(ext)s")
     cmd = ["yt-dlp", "--no-part" if args.no_part else "--continue", "-o", out]
     if args.ffmpeg:
         cmd += ["--downloader", "ffmpeg"]

@@ -121,12 +121,84 @@ python3 magentasport.py config  506188            # raw videoConfig JSON
 python3 magentasport.py download 506188 -o out.%(ext)s
 ```
 
+## File naming
+
+Both the CLI and the plugin expose the same metadata, so you can build a
+readable, sortable name. The CLI does it automatically:
+
+```bash
+python3 magentasport.py download 506188
+# -> 2026-12-06_3-Liga_Spieltag-16_Jahn-Regensburg_vs-Preussen-Muenster_Highlights.mp4
+```
+
+Scheme: `{date}_{league}_{round}_{home}_vs_{away}_{media_type}.{ext}`
+(umlauts transliterated `ä→ae ö→oe ü→ue ß→ss`, everything non-`[\w-]` collapsed to `-`).
+
+For plain `yt-dlp`, the plugin fills these fields:
+
+| field | example | note |
+| --- | --- | --- |
+| `display_date` | `2026-12-06` | already formatted, use directly |
+| `upload_date` | `20261206` | yt-dlp standard |
+| `league` | `3. Liga` | `metaInformation.competition` |
+| `round` | `Spieltag 16` | |
+| `media_type` | `Highlights`, `Wiederholung` | |
+| `home_team` / `away_team` | `Jahn Regensburg` / `Preußen Münster` | |
+| `event_id` | `11655277` | |
+| `id` | `506188` | video id |
+
+Recommended template:
+
+```bash
+yt-dlp -o '%(display_date)s_%(league)s_%(round)s_%(home_team)s_vs_%(away_team)s_%(media_type)s [%(id)s].%(ext)s' \
+       'https://www.magentasport.de/event/jahn-regensburg-preussen-muenster/11655277/506188'
+```
+
+Add `--restrict-filenames` for ASCII-only output, or `-o '%(display_date)s_%(id)s.%(ext)s'`
+for the short form.
+
+## Cookies (Firefox, Waterfox, LibreWolf …)
+
+`streamAccess` needs a logged-in session for `"pay": true` assets. Any
+Firefox-family browser stores cookies unencrypted in `moz_cookies` inside
+`cookies.sqlite`, so no extension and no running browser is required:
+
+```bash
+# 1. see which profiles exist (firefox, waterfox, librewolf, floorp, zen, tor)
+python3 tools/firefox_cookies.py --list
+
+# 2. most recently used profile, only the domains we need
+python3 tools/firefox_cookies.py --domain magentasport.de --domain telekom.de -o ~/cookies.txt
+
+# 3. explicit profile (Waterfox example)
+python3 tools/firefox_cookies.py \
+    --profile ~/.waterfox/abcd1234.default-release \
+    --domain magentasport.de -o ~/cookies.txt
+
+# 4. use it
+python3 magentasport.py --cookies ~/cookies.txt resolve 506189
+yt-dlp --cookies ~/cookies.txt '<event url>'
+```
+
+Why not `--cookies-from-browser waterfox`? yt-dlp only knows `firefox`,
+`chrome`, `chromium`, `edge`, `brave`, `opera`, `safari`, `vivaldi`, `whale`.
+Workaround — point it at the Waterfox profile directory:
+
+```bash
+yt-dlp --cookies-from-browser "firefox:$HOME/.waterfox/abcd1234.default-release" '<url>'
+```
+
+`tools/firefox_cookies.py` does the same without yt-dlp's browser registry, works
+while the browser is running (opens the DB with `immutable=1`), writes mode `600`
+and prints how many cookies it kept.
+
 ## Repo layout
 
 ```
 magentasport.py                              standalone resolver CLI
 yt_dlp_plugins/extractor/magentasport.py     yt-dlp extractor plugin
 docs/api-notes.md                            full endpoint/DRM notes
+tools/firefox_cookies.py                     moz_cookies -> cookies.txt (Firefox/Waterfox/…)
 ```
 
 ## Legal
