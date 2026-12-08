@@ -48,10 +48,13 @@ LABEL = "2780_hls"  # partner/customer id 2780 + protocol
 
 # ---------------------------------------------------------------- HTTP helper
 class Client:
-    def __init__(self, cookie_file: str | None = None):
+    def __init__(self, cookie_file: str | None = None, cookie_header: str | None = None):
         self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor())
         if cookie_file:
             self._load_netscape_cookies(cookie_file)
+        self.cookie_header = (cookie_header or "").strip()
+        if self.cookie_header.lower().startswith("cookie:"):
+            self.cookie_header = self.cookie_header.split(":", 1)[1].strip()
 
     def _load_netscape_cookies(self, path: str) -> None:
         import http.cookiejar
@@ -71,6 +74,7 @@ class Client:
                 "Accept-Language": "de-DE,de;q=0.9,en;q=0.8",
                 "Origin": BASE,
                 "Referer": f"{BASE}/",
+                **({"Cookie": self.cookie_header} if getattr(self, "cookie_header", "") else {}),
             },
         )
         try:
@@ -138,19 +142,19 @@ def resolve(client: Client, video_id: int, protocol: str = "hls") -> dict:
 
 # ------------------------------------------------------------------ commands
 def cmd_resolve(args) -> None:
-    client = Client(args.cookies)
+    client = Client(args.cookies, args.cookie_header)
     _, video_id = parse_ids(args.target)
     print(json.dumps(resolve(client, video_id, args.protocol), indent=2, ensure_ascii=False))
 
 
 def cmd_config(args) -> None:
-    client = Client(args.cookies)
+    client = Client(args.cookies, args.cookie_header)
     _, video_id = parse_ids(args.target)
     print(json.dumps(video_config(client, video_id), indent=2, ensure_ascii=False))
 
 
 def cmd_download(args) -> None:
-    client = Client(args.cookies)
+    client = Client(args.cookies, args.cookie_header)
     _, video_id = parse_ids(args.target)
     info = resolve(client, video_id, args.protocol)
     url = info["stream_url"]
@@ -168,6 +172,10 @@ def cmd_download(args) -> None:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--cookies", help="Netscape cookie file exported from a logged-in browser")
+    p.add_argument(
+        "--cookie-header",
+        help="raw 'Cookie:' header value copied from DevTools (alternative to --cookies)",
+    )
     sub = p.add_subparsers(dest="cmd", required=True)
 
     for name, fn, help_text in (
