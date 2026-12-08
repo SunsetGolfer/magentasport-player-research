@@ -1,0 +1,39 @@
+{
+  "video_id": 506188,
+  "title": "Jahn Regensburg - Preußen Münster",
+  "is_live": true,
+  "duration_title": "Highlights",
+  "stream_url": "https://s21.tv.telekom.net/msport01/2026/fussball/3l/261206_reg_prm/gr/hls/index.m3u8",
+  "streams": {
+    "dash": "https://s21.tv.telekom.net/msport01/2026/fussball/3l/261206_reg_prm/gr/mpd/index.mpd",
+    "hls": "https://s21.tv.telekom.net/msport01/2026/fussball/3l/261206_reg_prm/gr/hls/index.m3u8",
+    "snappyTv": "",
+    "tvChannel": ""
+  },
+  "backup": {
+    "dash": "",
+    "hls": ""
+  },
+  "drm": {
+    "enabled": true,
+    "streamKeeperEnabled": true,
+    "provider": "verimatrix",
+    "licenseType": {
+      "widevine": {
+        "licenseAcquisitionUrl": "https://mrpw.dtts.vcas.eu2.verimatrixcloud.net:8063/?authenticator=",
+        "licenseAcquisitionUrlStreamKeeper": "https://multidrm.core.verimatrixcloud.net/widevine?Authorization=",
+        "certificate": ""
+      },
+      "fairplay": {
+        "licenseAcquisitionUrl": "https://fpsa.dtts.vcas.eu2.verimatrixcloud.net:8064/fpsa/v1.0?authenticator=",
+        "licenseAcquisitionUrlStreamKeeper": "https://multidrm.core.verimatrixcloud.net/fairplay?Authorization=",
+        "certificate": "https://www.magentasport.de/fps_certificate.der"
+      }
+    },
+    "tokenUrl": "https://www.magentasport.de/service/drm/token/free"
+  },
+  "drm_token": "Vm0wd2VHUXhTWGhpUm1oVFYwZFNVRlpzWkc5V01XeDBaVVYwVjFKdGVGWlZNakExVm14YWMySkVUbGROYmxGM1dWZDRTMk14VG5OWGJGcFhaV3hhZVZkV1dtdFZNRFZ5VFZWV2FHVnFRVGs9",
+  "multi_drm_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiIsImtpZCI6Ijg2MGI0YTI4LTA1NmItNGEzMy04ZjIxLTI1ODkzMjk1MWI4OSJ9.eyJ2ZXIiOjEsImlzcyI6ImR0X21hZ2VudGFzcG9ydF9wcm9kX25ldyIsImF1ZCI6InVybjp2ZXJpbWF0cml4Om11bHRpZHJtIiwianRpIjoiNjg2Y2Y4YjctOTg3MS00YjcwLTlhYTUtODU1Zjk5OTUzNzVmIiwiaWF0IjoxNzk2NzY2MjA3LCJleHAiOjE3OTY3NjYyOTcsInN1YiI6ImNfcG1fbWp5eG1qYTJ4M2psejE5d2NtMWZ6M2k9Iiwic3Vic2NyaWJlciI6bnVsbH0.U-qhq6TYkDLNtVLmdv0YghULagC_IrP0EBUh5MMSb_4rghCrY6B1IQqB9xd5c_3GW561dM1mB-DFTOOa8OiuwA",
+  "ssai_hls": "",
+  "ssai_dash": ""
+}

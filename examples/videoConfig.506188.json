@@ -1,0 +1,337 @@
+{
+  "eventTypeId": 1,
+  "eventTypeName": "teamEvent",
+  "videoid": 506188,
+  "isLivestream": false,
+  "isLive": true,
+  "image": "/images/editorial/Mataracan 2.0/Redaktion/3. Liga/Saison26-27/Spieltag16/Regensburg_Münster.png?time=1796651858865",
+  "date": "2026-12-06T13:15:00+01:00",
+  "kickoff": 15,
+  "title": "Jahn Regensburg - Preußen Münster",
+  "titleMetadata": null,
+  "sportdigitalLiveVideo": null,
+  "description": "",
+  "metaInformation": {
+    "organisation": "magentasport",
+    "mediatyp": "Highlights",
+    "sports": "Fußball",
+    "competition": "3. Liga",
+    "competition_logo": "/images/editorial/Logos/Bewerb-Logos/3liga-white.png?time=1562340250588",
+    "round": "Spieltag 16",
+    "teamA": "Jahn Regensburg",
+    "teamA_logo": "/images/editorial/Logos/Fussball/3Liga/JAHNNEU.png?time=1751879594284",
+    "teamB": "Preußen Münster",
+    "teamB_logo": "/images/editorial/Logos/Fussball/2-Bundesliga/2025-26/Münster_600x600.png?time=1753713497235"
+  },
+  "quality": {
+    "enabled": true,
+    "startIndex": 4,
+    "labels": [
+      {
+        "label": "Low",
+        "bitrate": 400
+      },
+      {
+        "label": "Mid",
+        "bitrate": 750
+      },
+      {
+        "label": "Reg",
+        "bitrate": 1000
+      },
+      {
+        "label": "High",
+        "bitrate": 1600
+      },
+      {
+        "label": "HD",
+        "bitrate": 3100
+      },
+      {
+        "label": "FullHD",
+        "bitrate": 4000
+      }
+    ]
+  },
+  "allowMobileLive": true,
+  "allowDVR": true,
+  "controlBarHideDelay": 5,
+  "analytics": [
+    {
+      "handler": "akamai",
+      "url": "https://ma95-r.analytics.edgekey.net/config/beacon-18017.xml?enableGenericAPI=1",
+      "key": "",
+      "account": "",
+      "title": "Jahn Regensburg - Preußen Münster (Highlights) #506188"
+    },
+    {
+      "handler": "youbora",
+      "account": "deutschetelekom",
+      "isLive": false,
+      "title": "Jahn Regensburg - Preußen Münster (Highlights) #506188",
+      "customDimensions": {
+        "customDimension1": "Web"
+      },
+      "appName": "MagentaSport",
+      "appReleaseVersion": "11.4.1"
+    }
+  ],
+  "checkForAnalyticsConsent": false,
+  "streamUrlProviderInfo": {
+    "providerClass": "StreamAccess",
+    "data": {
+      "streamAccessUrl": "https://www.magentasport.de/service/player/v2/streamAccess?videoId=506188&label=2780_hls"
+    }
+  },
+  "skin": {
+    "theme": 1,
+    "customLayout": {
+      "controlsLeft": [],
+      "above": []
+    },
+    "colors": {
+      "slider": "#F50075",
+      "slider-seekbar-buffer": "rgba(255, 255, 255, 0.3)",
+      "slider-background": "#444444"
+    }
+  },
+  "language": "de",
+  "heartbeat": {
+    "enabled": false,
+    "time": 300,
+    "additionalRandomTimeRange": 60,
+    "url": "/service/heartbeat/v2/validate",
+    "initializeUrl": "/service/heartbeat/v2/initialize",
+    "method": "POST",
+    "params": {
+      "media": 506188
+    }
+  },
+  "advertisement": {
+    "prerolls": [
+      {
+        "id": "preroll1",
+        "url": "https://ad1.adfarm1.adition.com/banner?sid=4558163&wpt=X&prf[device]=&prf[position]=preroll1&ts=[TIMESTAMP]&type=vod&prf[ms]=&prf[vodType]=highlights&prf[userType]=&prf[player]="
+      },
+      {
+        "id": "preroll2",
+        "url": "https://ad1.adfarm1.adition.com/banner?sid=4558163&wpt=X&prf[device]=&prf[position]=preroll2&ts=[TIMESTAMP]&type=vod&prf[ms]=&prf[vodType]=highlights&prf[userType]=&prf[player]="
+      }
+    ],
+    "postrolls": [],
+    "client": "ima",
+    "enabled": true,
+    "skipEnabled": false,
+    "skipTime": 3,
+    "pauseEnabled": true,
+    "countdownTextEnabled": false,
+    "ssaiSdks": {
+      "dash": "https://www.magentasport.de/player/ssai/mm_dashjs_nowtilusssai_sdk.min.js",
+      "hls": "https://www.magentasport.de/player/ssai/mmsmartstreaming_hlsjsplayer.min.js",
+      "html5": "https://www.magentasport.de/player/ssai/mm-html-ssai-sdk.min.js"
+    }
+  },
+  "swf": "https://avplayer-cdn.sportradar.com/dist/srplayer.swf",
+  "customUserMessages": {
+    "audioTracksMenuText": {
+      "de": "Kommentar",
+      "org": "Originalton",
+      "en": "English"
+    },
+    "correlatedStreams": "Weitere Videos zum Event",
+    "otherCorrelatedStreams": "Empfehlungen für dich",
+    "noStreamCorrelatedMessage": "Zurzeit keine weiteren Medien zur Begegnung",
+    "conference": "TICKER",
+    "active": null,
+    "ended": null,
+    "nextVideo": "Nächstes Video startet in",
+    "replay": "Von Beginn starten",
+    "pause": "Pausieren",
+    "volume": "Lautstärke",
+    "volume-mute": "Lautstärke",
+    "multi-audio": "Audio-Auswahl",
+    "recommended": "Empfehlungen für dich",
+    "backToLive": "Zum Live-Moment"
+  },
+  "showThumbnails": true,
+  "thumbnailsImg": [
+    "https://www.magentasport.de/images/editorial/videothumbnails/dummy.jpg"
+  ],
+  "drmData": {
+    "enabled": true,
+    "streamKeeperEnabled": true,
+    "provider": "verimatrix",
+    "licenseType": {
+      "widevine": {
+        "licenseAcquisitionUrl": "https://mrpw.dtts.vcas.eu2.verimatrixcloud.net:8063/?authenticator=",
+        "licenseAcquisitionUrlStreamKeeper": "https://multidrm.core.verimatrixcloud.net/widevine?Authorization=",
+        "certificate": ""
+      },
+      "fairplay": {
+        "licenseAcquisitionUrl": "https://fpsa.dtts.vcas.eu2.verimatrixcloud.net:8064/fpsa/v1.0?authenticator=",
+        "licenseAcquisitionUrlStreamKeeper": "https://multidrm.core.verimatrixcloud.net/fairplay?Authorization=",
+        "certificate": "https://www.magentasport.de/fps_certificate.der"
+      }
+    },
+    "tokenUrl": "https://www.magentasport.de/service/drm/token/free"
+  },
+  "useOtherSVGs": true,
+  "enableTime": true,
+  "enableMultiLanguage": true,
+  "enableReplay": false,
+  "desiredLiveReplayDateTime": null,
+  "seekButtonSeconds": 20,
+  "showExtendedTitle": true,
+  "handlers": [
+    "hls",
+    "html5",
+    "dash"
+  ],
+  "enableSeekForward": true,
+  "enableSeekBehind": true,
+  "group": "telekom",
+  "tooltips": true,
+  "bufferTime": 5,
+  "useDashDefaults": true,
+  "useHlsDefaults": true,
+  "streamAccess": "https://www.magentasport.de/service/player/v2/streamAccess?videoId=506188&label=2780_hls",
+  "alerts": {
+    "enabled": false
+  },
+  "pingSeconds": 60,
+  "correlatedUrl": "/api/v3/player/eventvideos/event/11655277?token=3d3f2b57e05e1fa4c0f626f5dbd78a018b01b3d22faa72ff3b0d745965ad6f96",
+  "correlatedAlertIcon": "https://www.magentasport.de/images/icons/alerting_badge.png",
+  "endscreen": {
+    "title": "Jahn Regensburg - Preußen Münster (Highlights)",
+    "enabled": true,
+    "template": 1,
+    "related": [
+      {
+        "id": 506211,
+        "eventTypeId": 1,
+        "title": "Alemannia Aachen - TSV Havelse (Highlights)",
+        "description_bold": "3. Liga",
+        "description_regular": "Spieltag 16",
+        "startDate": "So., 6. Dez",
+        "image": "/images/editorial/Mataracan 2.0/Redaktion/3. Liga/Saison26-27/Spieltag16/Aachen_Havelse.png?time=1796651790206",
+        "badges": null,
+        "link": "/event/alemannia-aachen-tsv-havelse/11655275/506211",
+        "target": "_top",
+        "showTeamLogos": false,
+        "metaInformation": {
+          "organisation": "magentasport",
+          "mediatyp": "Highlights",
+          "sports": "Fußball",
+          "competition": "3. Liga",
+          "competition_logo": "/images/editorial/Logos/Bewerb-Logos/3liga-white.png?time=1562340250588",
+          "round": "Spieltag 16",
+          "teamA": "Alemannia Aachen",
+          "teamA_logo": "/images/editorial/Logos/Fussball/3Liga/Alemannia-Aachen-LogoRGB.png?time=1721134236037",
+          "teamB": "TSV Havelse",
+          "teamB_logo": "/images/editorial/Logos/Fussball/3Liga/TSVLogo.png?time=1753706907978"
+        }
+      },
+      {
+        "id": 506200,
+        "eventTypeId": 1,
+        "title": "TSG Hoffenheim II - 1. FC Saarbrücken (Highlights)",
+        "description_bold": "3. Liga",
+        "description_regular": "Spieltag 16",
+        "startDate": "So., 6. Dez",
+        "image": "/images/editorial/Mataracan 2.0/Redaktion/3. Liga/Saison26-27/Spieltag16/Hoffenheim_Saarbrücken.png?time=1796652002280",
+        "badges": null,
+        "link": "/event/tsg-hoffenheim-ii-1-fc-saarbruecken/11655279/506200",
+        "target": "_top",
+        "showTeamLogos": false,
+        "metaInformation": {
+          "organisation": "magentasport",
+          "mediatyp": "Highlights",
+          "sports": "Fußball",
+          "competition": "3. Liga",
+          "competition_logo": "/images/editorial/Logos/Bewerb-Logos/3liga-white.png?time=1562340250588",
+          "round": "Spieltag 16",
+          "teamA": "TSG Hoffenheim II",
+          "teamA_logo": "/images/editorial/Logos/Fussball/3Liga/HOFFENHEIMII.png?time=1751879398444",
+          "teamB": "1. FC Saarbrücken",
+          "teamB_logo": "/images/editorial/Logos/Fussball/3Liga/FCS_Logo.png?time=1615900474723"
+        }
+      },
+      {
+        "id": 506114,
+        "eventTypeId": 1,
+        "title": "Fortuna Düsseldorf - Wehen Wiesbaden (Highlights)",
+        "description_bold": "3. Liga",
+        "description_regular": "Spieltag 16",
+        "startDate": "Sa., 5. Dez",
+        "image": "/images/editorial/Mataracan 2.0/Redaktion/3. Liga/Saison26-27/Spieltag16/Düsseldorf_Wiesbaden.png?time=1796652283005",
+        "badges": null,
+        "link": "/event/fortuna-duesseldorf-wehen-wiesbaden/11655283/506114",
+        "target": "_top",
+        "showTeamLogos": false,
+        "metaInformation": {
+          "organisation": "magentasport",
+          "mediatyp": "Highlights",
+          "sports": "Fußball",
+          "competition": "3. Liga",
+          "competition_logo": "/images/editorial/Logos/Bewerb-Logos/3liga-white.png?time=1562340250588",
+          "round": "Spieltag 16",
+          "teamA": "Fortuna Düsseldorf",
+          "teamA_logo": "/images/editorial/Logos/Fussball/2-Bundesliga/2025-26/Düsseldorf_600x600.png?time=1753712408722",
+          "teamB": "Wehen Wiesbaden",
+          "teamB_logo": "/images/editorial/Logos/Fussball/3Liga/Logo_SV_Wehen_Wiesbaden.png?time=1615900555737"
+        }
+      },
+      {
+        "id": 506106,
+        "eventTypeId": 1,
+        "title": "Würzburger Kickers - FC Viktoria Köln (Highlights)",
+        "description_bold": "3. Liga",
+        "description_regular": "Spieltag 16",
+        "startDate": "Sa., 5. Dez",
+        "image": "/images/editorial/Mataracan 2.0/Redaktion/3. Liga/Saison26-27/Spieltag16/Würzburg_FKöln.png?time=1796652228990",
+        "badges": null,
+        "link": "/event/wuerzburger-kickers-fc-viktoria-koeln/11655282/506106",
+        "target": "_top",
+        "showTeamLogos": false,
+        "metaInformation": {
+          "organisation": "magentasport",
+          "mediatyp": "Highlights",
+          "sports": "Fußball",
+          "competition": "3. Liga",
+          "competition_logo": "/images/editorial/Logos/Bewerb-Logos/3liga-white.png?time=1562340250588",
+          "round": "Spieltag 16",
+          "teamA": "Würzburger Kickers",
+          "teamA_logo": "/images/editorial/Logos/Fussball/3Liga/WürzburgerKickers_600x600.png?time=1783950551329",
+          "teamB": "FC Viktoria Köln",
+          "teamB_logo": "/images/editorial/Logos/NEU/3.Liga/FC Viktoria Köln600x600.png?time=1615900788648"
+        }
+      },
+      {
+        "id": 506107,
+        "eventTypeId": 1,
+        "title": "SV Meppen - Rot-Weiss Essen (Highlights)",
+        "description_bold": "3. Liga",
+        "description_regular": "Spieltag 16",
+        "startDate": "Sa., 5. Dez",
+        "image": "/images/editorial/Mataracan 2.0/Redaktion/3. Liga/Saison26-27/Spieltag16/Meppen_Essen.png?time=1796652123464",
+        "badges": null,
+        "link": "/event/sv-meppen-rot-weiss-essen/11655281/506107",
+        "target": "_top",
+        "showTeamLogos": false,
+        "metaInformation": {
+          "organisation": "magentasport",
+          "mediatyp": "Highlights",
+          "sports": "Fußball",
+          "competition": "3. Liga",
+          "competition_logo": "/images/editorial/Logos/Bewerb-Logos/3liga-white.png?time=1562340250588",
+          "round": "Spieltag 16",
+          "teamA": "SV Meppen",
+          "teamA_logo": "/images/editorial/Logos/Fussball/3Liga/Meppen_600x600.png?time=1783950478492",
+          "teamB": "Rot-Weiss Essen",
+          "teamB_logo": "/images/editorial/Logos/Fussball/3Liga/RWE_Logo_2020_mit KonturRGB.png?time=1656329448218"
+        }
+      }
+    ]
+  },
+  "setLoadingBlackscreen": true
+}
